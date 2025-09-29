@@ -1,0 +1,155 @@
+use company
+switched to db company
+db.company.insertMany([ { companyId: 1, name: "Sp infra", location: "Mumbai" }, { companyId: 2, name: "Ms associates", location: "Pune" }, { companyId: 3, name: "OUk Corp", location: "Hinjawadi" }]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('68aebe2c6339cf43a8d5062b'),
+    '1': ObjectId('68aebe2c6339cf43a8d5062c'),
+    '2': ObjectId('68aebe2c6339cf43a8d5062d')
+  }
+}
+db.employee.insertMany([
+  { empid: 100, name: "Narendra modi", role: "Manager", salary: 75000, companyId: 1, location: "Mumbai" },
+  { empid: 101, name: "Sneha Patil", role: "Developer", salary: 48000, companyId: 1, location: "Mumbai" },
+  { empid: 102, name: "Amit Shah", role: "Tester", salary: 42000, companyId: 2, location: "Pune" },
+  { empid: 103, name: "Neha Singh", role: "Manager", salary: 68000, companyId: 3, location: "Hinjawadi" },
+  { empid: 104, name: "Rajesh", role: "Developer", salary: 32000, companyId: 2, location: "Pune" }
+]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('68aebed36339cf43a8d5062e'),
+    '1': ObjectId('68aebed36339cf43a8d5062f'),
+    '2': ObjectId('68aebed36339cf43a8d50630'),
+    '3': ObjectId('68aebed36339cf43a8d50631'),
+    '4': ObjectId('68aebed36339cf43a8d50632')
+  }
+}
+db.product.insertMany([ { productId: 201, name: "insta pro-X", price: 150, companyId: 1 }, { productId: 202, name: "Mac-Pro", price: 250, companyId: 1 }, { productId: 203, name: "Toolset", price: 200, companyId: 2 },{ productId: 204, name: "Device-Z", price: 350, companyId: 3 }]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('68aebf6b6339cf43a8d50633'),
+    '1': ObjectId('68aebf6b6339cf43a8d50634'),
+    '2': ObjectId('68aebf6b6339cf43a8d50635'),
+    '3': ObjectId('68aebf6b6339cf43a8d50636')
+  }
+}
+db.company.find({ location: "Mumbai" });
+{
+  _id: ObjectId('68aebe2c6339cf43a8d5062b'),
+  companyId: 1,
+  name: 'Sp infra',
+  location: 'Mumbai'
+}
+db.employee.find({ role: "Manager" });
+{
+  _id: ObjectId('68aebed36339cf43a8d5062e'),
+  empid: 100,
+  name: 'Narendra modi',
+  role: 'Manager',
+  salary: 75000,
+  companyId: 1,
+  location: 'Mumbai'
+}
+{
+  _id: ObjectId('68aebed36339cf43a8d50631'),
+  empid: 103,
+  name: 'Neha Singh',
+  role: 'Manager',
+  salary: 68000,
+  companyId: 3,
+  location: 'Hinjawadi'
+}
+db.employee.find({ salary: { $gt: 65000 } });
+{
+  _id: ObjectId('68aebed36339cf43a8d5062e'),
+  empid: 100,
+  name: 'Narendra modi',
+  role: 'Manager',
+  salary: 75000,
+  companyId: 1,
+  location: 'Mumbai'
+}
+{
+  _id: ObjectId('68aebed36339cf43a8d50631'),
+  empid: 103,
+  name: 'Neha Singh',
+  role: 'Manager',
+  salary: 68000,
+  companyId: 3,
+  location: 'Hinjawadi'
+}
+db.product.find({ price: { $gte: 200 } });
+{
+  _id: ObjectId('68aebf6b6339cf43a8d50634'),
+  productId: 202,
+  name: 'Mac-Pro',
+  price: 250,
+  companyId: 1
+}
+{
+  _id: ObjectId('68aebf6b6339cf43a8d50635'),
+  productId: 203,
+  name: 'Toolset',
+  price: 200,
+  companyId: 2
+}
+{
+  _id: ObjectId('68aebf6b6339cf43a8d50636'),
+  productId: 204,
+  name: 'Device-Z',
+  price: 350,
+  companyId: 3
+}
+db.employee.updateMany(
+  { salary: { $lt: 50000 } },
+  { $inc: { salary: 3000 } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+db.employee.find({ salary: { $lt: 60000 } });
+{
+  _id: ObjectId('68aebed36339cf43a8d5062f'),
+  empid: 101,
+  name: 'Sneha Patil',
+  role: 'Developer',
+  salary: 51000,
+  companyId: 1,
+  location: 'Mumbai'
+}
+{
+  _id: ObjectId('68aebed36339cf43a8d50630'),
+  empid: 102,
+  name: 'Amit Shah',
+  role: 'Tester',
+  salary: 45000,
+  companyId: 2,
+  location: 'Pune'
+}
+{
+  _id: ObjectId('68aebed36339cf43a8d50632'),
+  empid: 104,
+  name: 'Rajesh',
+  role: 'Developer',
+  salary: 35000,
+  companyId: 2,
+  location: 'Pune'
+}
+db.employee.find({ empid: 100, location: "Mumbai" });
+{
+  _id: ObjectId('68aebed36339cf43a8d5062e'),
+  empid: 100,
+  name: 'Narendra modi',
+  role: 'Manager',
+  salary: 75000,
+  companyId: 1,
+  location: 'Mumbai'
+}
+company
